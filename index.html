@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicolino — Designer Gráfico</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter e Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#FF5C1A',
+            darkbg: '#080B12',
+            darksurface: '#0D1321'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Tipografia e base escura */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #080B12;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Textura sutil de fundo */
+    .noise-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Partículas / estrelas sutis no Hero */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.3); }
+    }
+    .star {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ffffff;
+      animation: twinkle var(--duration, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Efeito spotlight/lanterna que segue o mouse */
+    .cursor-glow {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 92, 26, 0.16) 0%, rgba(14, 165, 233, 0.08) 40%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.35s ease;
+      z-index: 1;
+    }
+
+    /* --- Pastas Interativas (Criativos) --- */
+    .folder-card {
+      position: relative;
+      cursor: pointer;
+      perspective: 1100px;
+    }
+
+    .folder-card .fanned-card {
+      position: absolute;
+      left: 50%;
+      bottom: 40%;
+      width: 39%;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      transform-origin: bottom center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: #0D1321;
+    }
+
+    .folder-card .fanned-1 { transform: translateX(-92%) rotate(-15deg) translateY(14px); z-index: 1; }
+    .folder-card .fanned-2 { transform: translateX(-65%) rotate(-5deg) translateY(2px); z-index: 2; }
+    .folder-card .fanned-3 { transform: translateX(-35%) rotate(5deg) translateY(2px); z-index: 3; }
+    .folder-card .fanned-4 { transform: translateX(-8%) rotate(15deg) translateY(14px); z-index: 4; }
+
+    .folder-card:hover .fanned-1,
+    .folder-card:focus-within .fanned-1 {
+      transform: translateX(-114%) rotate(-23deg) translateY(-32px) scale(1.04);
+      box-shadow: 0 24px 42px rgba(0, 0, 0, 0.65);
+    }
+    .folder-card:hover .fanned-2,
+    .folder-card:focus-within .fanned-2 {
+      transform: translateX(-76%) rotate(-8deg) translateY(-48px) scale(1.06);
+      box-shadow: 0 26px 46px rgba(0, 0, 0, 0.68);
+    }
+    .folder-card:hover .fanned-3,
+    .folder-card:focus-within .fanned-3 {
+      transform: translateX(-24%) rotate(8deg) translateY(-48px) scale(1.06);
+      box-shadow: 0 26px 46px rgba(0, 0, 0, 0.68);
+    }
+    .folder-card:hover .fanned-4,
+    .folder-card:focus-within .fanned-4 {
+      transform: translateX(14%) rotate(23deg) translateY(-32px) scale(1.04);
+      box-shadow: 0 24px 42px rgba(0, 0, 0, 0.65);
+    }
+
+    .folder-pocket {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+      transform-origin: bottom center;
+    }
+    .folder-card:hover .folder-pocket {
+      transform: rotateX(9deg) translateY(3px);
+      border-color: rgba(255, 92, 26, 0.55);
+    }
+
+    /* --- Carrossel Infinito (Marquee) --- */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      gap: 1.5rem;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+      will-change: transform;
+    }
+    .marquee-container:hover .marquee-track,
+    .marquee-track.is-paused {
+      animation-play-state: paused;
+    }
+    .marquee-item {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+    }
+    .marquee-item:hover {
+      transform: translateY(-10px) scale(1.035);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+      border-color: rgba(255, 92, 26, 0.6);
+      z-index: 10;
+    }
+
+    /* Animação suave de entrada ao rolar */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Transição do Modal */
+    #folder-modal {
+      transition: opacity 0.3s ease;
+    }
+    #folder-modal.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #folder-modal:not(.hidden) {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Transição e prioridade do Lightbox */
+    #photo-lightbox {
+      z-index: 9999 !important;
+      transition: opacity 0.25s ease;
+    }
+    #photo-lightbox.hidden {
+      opacity: 0;
+      pointer-events: none;
+      display: none !important;
+    }
+    #photo-lightbox:not(.hidden) {
+      opacity: 1;
+      pointer-events: auto;
+      display: flex !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#FF5C1A] selection:text-white">
+
+  <!-- ==========================================
+       1. HEADER / NAVBAR
+       ========================================== -->
+  <header class="sticky top-0 z-50 bg-[#080B12]/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4">
+      <!-- Logo original sem filtros nem blend modes -->
+      <a href="#top" class="flex items-center shrink-0" aria-label="Nicolino - Início">
+        <img
+          src="logo.png"
+          alt="Nicolino"
+          data-alt-src="assets/logo.png"
+          data-fallback-id="nav-logo-fallback"
+          class="h-9 sm:h-11 w-auto object-contain"
+          onerror="handleLogoFallback(this)"
+        />
+        <span
+          id="nav-logo-fallback"
+          class="hidden font-display font-extrabold text-2xl sm:text-[1.7rem] text-[#FF5C1A] tracking-tight"
+        >
+          Nicolino
+        </span>
+      </a>
+
+      <!-- Menu central (desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#trabalhos" class="hover:text-[#FF5C1A] transition-colors">Trabalhos</a>
+        <a href="#sobre" class="hover:text-[#FF5C1A] transition-colors">Sobre</a>
+        <a href="#contato" class="hover:text-[#FF5C1A] transition-colors">Contato</a>
+      </nav>
+
+      <!-- Botão WhatsApp -->
+      <a
+        href="https://wa.me/5534984175841?text=Ol%C3%A1%20Nicolino!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#FF5C1A] hover:bg-[#ff7238] text-white text-sm font-semibold shadow-[0_0_20px_rgba(255,92,26,0.35)] hover:shadow-[0_0_28px_rgba(255,92,26,0.55)] transition-all active:scale-95 shrink-0"
+      >
+        Vamos conversar
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==========================================
+         2. HERO SECTION (Spotlight + Parallax)
+         ========================================== -->
+    <section
+      id="hero"
+      class="relative min-h-[calc(100vh-76px)] w-full flex items-center justify-center overflow-hidden bg-[#080B12] text-white px-4 sm:px-6 lg:px-8 py-20"
+    >
+      <!-- Efeito spotlight que acompanha o mouse -->
+      <div id="hero-glow" class="cursor-glow opacity-0"></div>
+
+      <!-- Fundo com parallax -->
+      <div
+        id="hero-parallax-bg"
+        class="absolute inset-[-6%] pointer-events-none transition-transform duration-200 ease-out"
+      >
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,rgba(255,92,26,0.16),transparent_55%),radial-gradient(ellipse_at_82%_75%,rgba(14,165,233,0.14),transparent_55%),radial-gradient(ellipse_at_15%_82%,rgba(13,19,33,0.95),transparent_60%)]"></div>
+        <div class="absolute left-1/2 -translate-x-1/2 -bottom-[44%] w-[145vw] h-[75vh] rounded-[100%] bg-gradient-to-t from-[#080B12] via-[#0D1321]/90 to-transparent border-t border-[#FF5C1A]/20 shadow-[0_-25px_120px_rgba(255,92,26,0.12)]"></div>
+        <div class="absolute inset-0 noise-grid opacity-45"></div>
+        <div id="starfield" class="absolute inset-0"></div>
+      </div>
+
+      <!-- Conteúdo principal -->
+      <div
+        id="hero-content"
+        class="relative z-10 max-w-4xl mx-auto text-center transition-transform duration-200 ease-out"
+      >
+        <p class="inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium tracking-wide text-orange-200 mb-6 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+          <span class="w-2 h-2 rounded-full bg-[#FF5C1A] animate-pulse"></span>
+          Aqui te mostro o que sou capaz
+        </p>
+
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-[4.4rem] leading-[1.06] tracking-tight text-white mb-6">
+          <span class="block">Seu projeto merece</span>
+          <span class="block">um design impossível de ignorar.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10">
+          Design estratégico para projetos sob medida
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+          <a
+            href="#trabalhos"
+            class="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-slate-200 hover:text-[#FF5C1A] transition-colors px-4 py-3 group"
+          >
+            Conheça meu trabalho
+            <span class="inline-block group-hover:translate-x-1 transition-transform">›</span>
+          </a>
+
+          <a
+            href="https://wa.me/5534984175841?text=Ol%C3%A1%20Nicolino!%20Quero%20iniciar%20um%20projeto."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-slate-950 hover:bg-[#FF5C1A] hover:text-white font-semibold text-sm sm:text-base shadow-[0_12px_32px_rgba(255,255,255,0.12)] hover:shadow-[0_16px_40px_rgba(255,92,26,0.35)] transition-all active:scale-95"
+          >
+            Iniciar um projeto
+            <span class="text-base leading-none">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Indicador sutil de scroll -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-2 text-slate-400/70">
+        <span class="w-5 h-8 rounded-full border border-white/20 flex items-start justify-center p-1.5">
+          <span class="w-1 h-1.5 rounded-full bg-[#FF5C1A] animate-bounce"></span>
+        </span>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. CRIATIVOS / PASTAS INTERATIVAS (#trabalhos)
+         ========================================== -->
+    <section id="trabalhos" class="relative bg-[#0D1321] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/5 overflow-hidden">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-14 sm:mb-16 reveal">
+          <p class="text-xs font-bold tracking-[0.18em] uppercase text-[#FF5C1A] mb-3">
+            Portfólio
+          </p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl md:text-[3.4rem] tracking-tight text-white leading-[1.08] mb-4">
+            Criativos
+          </h2>
+          <p class="text-base sm:text-lg text-slate-400 leading-relaxed">
+            Clique em cada categoria e explore os projetos
+          </p>
+        </div>
+
+        <!-- 3 Pastas Interativas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+
+          <!-- PASTA 01: Criação de Marca -->
+          <article
+            class="folder-card group focus:outline-none"
+            tabindex="0"
+            role="button"
+            aria-label="Abrir pasta Criação de Marca"
+            onclick="openFolderModal('marca')"
+            onkeydown="if(event.key==='Enter'||event.key===' ') openFolderModal('marca')"
+          >
+            <div class="relative rounded-3xl bg-gradient-to-b from-[#131d33] to-[#080B12] pt-6 px-6 pb-0 h-[420px] shadow-2xl overflow-hidden flex flex-col justify-between border border-white/10">
+              <p class="relative z-10 text-[11px] font-semibold tracking-[0.14em] uppercase text-orange-300/85">
+                Identidade • Logotipos • Manuais
+              </p>
+
+              <!-- 4 Cards em leque -->
+              <div class="relative flex-1 w-full pointer-events-none">
+                <div class="fanned-card fanned-1">
+                  <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-medium tracking-wider uppercase text-white/80">Marca</span>
+                  <img src="marcas01.jpeg" alt="Marca 01 - Manchete" class="w-full h-full object-cover" />
+                </div>
+                <div class="fanned-card fanned-2">
+                  <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-medium tracking-wider uppercase text-white/80">Marca</span>
+                  <img src="marcas02.jpeg" alt="Marca 02 - Aqui Favela" class="w-full h-full object-cover" />
+                </div>
+                <div class="fanned-card fanned-3">
+                  <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-medium tracking-wider uppercase text-white/80">Marca</span>
+                  <img src="marcas03.jpeg" alt="Marca 03 - Green Medic" class="w-full h-full object-cover" />
+                </div>
+                <div class="fanned-card fanned-4">
+                  <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-medium tracking-wider uppercase text-white/80">Marca</span>
+                  <img src="marcas04.jpeg" alt="Marca 04 - Gera" class="w-full h-full object-cover" />
+                </div>
+              </div>
+
+              <!-- Bolso frontal -->
+              <div class="folder-pocket relative z-20 -mx-6 px-7 pt-7 pb-7 rounded-t-[26px] bg-gradient-to-b from-[#17223b] to-[#0a101d] border-t border-white/15 shadow-[0_-14px_32px_rgba(0,0,0,0.55)]">
+                <div class="absolute -top-3.5 left-6 w-28 h-4 rounded-t-xl bg-[#1e2c4b] border-t border-l border-r border-white/10"></div>
+
+                <div class="flex items-start justify-between mb-5">
+                  <span class="font-display font-extrabold text-5xl text-[#FF5C1A] leading-none tracking-tight">01</span>
+                  <span class="text-white/75 group-hover:text-[#FF5C1A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-xl">↗</span>
+                </div>
+
+                <h3 class="font-display font-bold text-2xl text-white tracking-tight">Criação de Marca</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-snug">Identidades visuais completas, logotipos, paleta de cores, tipografia e aplicações estratégicas.</p>
+                <span class="inline-block mt-4 text-xs font-semibold text-white underline underline-offset-4 decoration-[#FF5C1A] group-hover:text-[#FF5C1A] transition-colors">
+                  Abrir pasta →
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PASTA 02: Social Media -->
+          <article
+            class="folder-card group focus:outline-none"
+            tabindex="0"
+            role="button"
+            aria-label="Abrir pasta Social Media"
+            onclick="openFolderModal('social')"
+            onkeydown="if(event.key==='Enter'||event.key===' ') openFolderModal('social')"
+          >
+            <div class="relative rounded-3xl bg-gradient-to-b from-[#131d33] to-[#080B12] pt-6 px-6 pb-0 h-[420px] shadow-2xl overflow-hidden flex flex-col justify-between border border-white/10">
+              <p class="relative z-10 text-[11px] font-semibold tracking-[0.14em] uppercase text-orange-300/85">
+                CRIATIVOS - VIDEOS - CAMPANHAS
+              </p>
+
+              <!-- 4 Cards em leque -->
+              <div class="relative flex-1 w-full pointer-events-none">
+                <div class="fanned-card fanned-1">
+                  <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-medium tracking-wider uppercase text-white/80">Social Media</span>
+                  <img src="social-img01.png" alt="Social Media 01" class="w-full h-full object-cover" />
+                </div>
+                <div class="fanned-card fanned-2">
+                  <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-medium tracking-wider uppercase text-white/80">Social Media</span>
+                  <img src="social-img02.png" alt="Social Media 02" class="w-full h-full object-cover" />
+                </div>
+                <div class="fanned-card fanned-3">
+                  <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-medium tracking-wider uppercase text-white/80">Social Media</span>
+                  <img src="social-img03.png" alt="Social Media 03" class="w-full h-full object-cover" />
+                </div>
+                <div class="fanned-card fanned-4">
+                  <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-medium tracking-wider uppercase text-white/80">Social Media</span>
+                  <img src="social-img04.png" alt="Social Media 04" class="w-full h-full object-cover" />
+                </div>
+              </div>
+
+              <!-- Bolso frontal -->
+              <div class="folder-pocket relative z-20 -mx-6 px-7 pt-7 pb-7 rounded-t-[26px] bg-gradient-to-b from-[#17223b] to-[#0a101d] border-t border-white/15 shadow-[0_-14px_32px_rgba(0,0,0,0.55)]">
+                <div class="absolute -top-3.5 left-6 w-28 h-4 rounded-t-xl bg-[#1e2c4b] border-t border-l border-r border-white/10"></div>
+
+                <div class="flex items-start justify-between mb-5">
+                  <span class="font-display font-extrabold text-5xl text-[#FF5C1A] leading-none tracking-tight">02</span>
+                  <span class="text-white/75 group-hover:text-[#FF5C1A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-xl">↗</span>
+                </div>
+
+                <h3 class="font-display font-bold text-2xl text-white tracking-tight">Social Media</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-snug">Criativos de alta conversão, carrosséis, templates e direção visual para fortalecer sua presença digital.</p>
+                <span class="inline-block mt-4 text-xs font-semibold text-white underline underline-offset-4 decoration-[#FF5C1A] group-hover:text-[#FF5C1A] transition-colors">
+                  Abrir pasta →
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PASTA 03: Projetos -->
+          <article
+            class="folder-card group focus:outline-none md:col-span-2 lg:col-span-1"
+            tabindex="0"
+            role="button"
+            aria-label="Abrir pasta Projetos"
+            onclick="openFolderModal('projetos')"
+            onkeydown="if(event.key==='Enter'||event.key===' ') openFolderModal('projetos')"
+          >
+            <div class="relative rounded-3xl bg-gradient-to-b from-[#131d33] to-[#080B12] pt-6 px-6 pb-0 h-[420px] shadow-2xl overflow-hidden flex flex-col justify-between border border-white/10">
+              <p class="relative z-10 text-[11px] font-semibold tracking-[0.14em] uppercase text-orange-300/85">
+                CRIATIVOS SOB MEDIDA - COMUNICAÇAO VISUAL
+              </p>
+
+              <!-- 4 Cards em leque -->
+              <div class="relative flex-1 w-full pointer-events-none">
+                <div class="fanned-card fanned-1">
+                  <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-medium tracking-wider uppercase text-white/80">Panfleto</span>
+                  <img src="projeto-img01.png" alt="Panfleto Calipo's Burger" class="w-full h-full object-cover" />
+                </div>
+                <div class="fanned-card fanned-2">
+                  <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-medium tracking-wider uppercase text-white/80">Projeto Fachada</span>
+                  <img src="projeto-img04.png" alt="Projeto Fachada 04" class="w-full h-full object-cover" />
+                </div>
+                <div class="fanned-card fanned-3">
+                  <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-medium tracking-wider uppercase text-white/80">Troféus</span>
+                  <img src="projeto-img07.png" alt="Troféus 07" class="w-full h-full object-cover" />
+                </div>
+                <div class="fanned-card fanned-4">
+                  <span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-black/55 text-[9px] font-medium tracking-wider uppercase text-white/80">Outdoor</span>
+                  <img src="projeto-img10.png" alt="Outdoor 10" class="w-full h-full object-cover" />
+                </div>
+              </div>
+
+              <!-- Bolso frontal -->
+              <div class="folder-pocket relative z-20 -mx-6 px-7 pt-7 pb-7 rounded-t-[26px] bg-gradient-to-b from-[#17223b] to-[#0a101d] border-t border-white/15 shadow-[0_-14px_32px_rgba(0,0,0,0.55)]">
+                <div class="absolute -top-3.5 left-6 w-28 h-4 rounded-t-xl bg-[#1e2c4b] border-t border-l border-r border-white/10"></div>
+
+                <div class="flex items-start justify-between mb-5">
+                  <span class="font-display font-extrabold text-5xl text-[#FF5C1A] leading-none tracking-tight">03</span>
+                  <span class="text-white/75 group-hover:text-[#FF5C1A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-xl">↗</span>
+                </div>
+
+                <h3 class="font-display font-bold text-2xl text-white tracking-tight">Projetos</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-snug">Artes personalizadas e comunicação visual sob medida para empresas e marcas.</p>
+                <span class="inline-block mt-4 text-xs font-semibold text-white underline underline-offset-4 decoration-[#FF5C1A] group-hover:text-[#FF5C1A] transition-colors">
+                  Abrir pasta →
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. TRABALHOS RECENTES (Carrossel Marquee)
+         ========================================== -->
+    <section
+      id="recentes"
+      class="relative bg-gradient-to-b from-[#080B12] to-[#0D1321] text-white py-20 sm:py-28 overflow-hidden border-t border-white/5"
+    >
+      <div id="recentes-glow" class="cursor-glow opacity-0"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 reveal">
+          <div>
+            <p class="text-xs font-bold tracking-[0.18em] uppercase text-[#FF5C1A] mb-3">
+              Em destaque
+            </p>
+            <h2 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.02]">
+              <span class="block text-white">Trabalhos</span>
+              <span class="block text-[#FF5C1A]">recentes</span>
+            </h2>
+          </div>
+
+          <div class="max-w-sm md:text-right">
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed mb-4">
+              Pista quente: o que saiu do forno.
+            </p>
+            <button
+              id="marquee-toggle"
+              type="button"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-orange-300 hover:text-white underline underline-offset-4 decoration-[#FF5C1A]/70 hover:decoration-white transition-colors cursor-pointer"
+            >
+              <span id="marquee-toggle-icon">❚❚</span>
+              <span id="marquee-toggle-text">Pausar movimento</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marquee -->
+      <div class="relative z-10 marquee-container w-full overflow-hidden py-4">
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-[#080B12] to-transparent z-20"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-[#080B12] to-transparent z-20"></div>
+
+        <div id="marquee-track" class="marquee-track px-4">
+          <!-- Cards injetados via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. SOBRE (Sem os dois boxes laterais)
+         ========================================== -->
+    <section id="sobre" class="bg-[#0D1321] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="rounded-3xl bg-gradient-to-br from-[#131d33] to-[#080B12] border border-white/10 p-8 sm:p-14 relative overflow-hidden shadow-2xl">
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#FF5C1A]/15 blur-3xl pointer-events-none"></div>
+          <p class="text-xs font-bold tracking-[0.18em] uppercase text-[#FF5C1A] mb-4">
+            Sobre
+          </p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-6">
+            Design com foco em estética e resultado
+          </h2>
+          <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-3xl">
+            Sou Nicolino, designer gráfico focado em transformar ideias em visuais marcantes, autênticos e alinhados ao posicionamento de cada marca. Do conceito inicial à entrega final, cada detalhe é pensado para destacar seu projeto.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       6. FOOTER / CONTATO
+       ========================================== -->
+  <footer id="contato" class="bg-[#080B12] border-t border-white/10 pt-20 pb-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center reveal">
+      <h2 class="font-display font-extrabold text-[28px] sm:text-5xl md:text-6xl tracking-tight text-white mb-8">
+        <span class="block">Quer algo diferente?</span>
+        <span class="block text-[#FF5C1A]">É só me chamar.</span>
+      </h2>
+      <a
+        href="https://wa.me/5534984175841?text=Ol%C3%A1%20Nicolino!%20Quero%20algo%20diferente%20para%20a%20minha%20marca."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2.5 px-9 py-4 rounded-full bg-[#FF5C1A] hover:bg-[#ff7238] text-white font-semibold text-base shadow-[0_0_28px_rgba(255,92,26,0.4)] hover:shadow-[0_0_40px_rgba(255,92,26,0.65)] transition-all active:scale-95"
+      >
+        Vamos conversar ↗
+      </a>
+
+      <div class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+        <!-- Logo original no rodapé sem filtros -->
+        <a href="#top" class="inline-flex items-center shrink-0" aria-label="Nicolino - Voltar ao topo">
+          <img
+            src="logo.png"
+            alt="Nicolino"
+            data-alt-src="assets/logo.png"
+            data-fallback-id="footer-logo-fallback"
+            class="h-8 sm:h-9 w-auto object-contain"
+            onerror="handleLogoFallback(this)"
+          />
+          <span
+            id="footer-logo-fallback"
+            class="hidden font-display font-extrabold text-xl text-[#FF5C1A]"
+          >
+            Nicolino
+          </span>
+        </a>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 font-medium">
+          <a href="https://wa.me/5534984175841" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (34) 98417-5841" class="inline-flex items-center gap-2 hover:text-[#FF5C1A] transition-colors">
+            <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.49-8.43zm-8.44 18.33h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.29c0-5.45 4.43-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            <span>(34) 98417-5841</span>
+          </a>
+          <a href="https://instagram.com/_nicolin0" target="_blank" rel="noopener noreferrer" aria-label="Instagram @_nicolin0" class="inline-flex items-center gap-2 hover:text-[#FF5C1A] transition-colors">
+            <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+            </svg>
+            <span>@_nicolin0</span>
+          </a>
+          <a href="#top" class="hover:text-white transition-colors">
+            Topo ↑
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <span>&copy; 2026 Nicolino. Todos os direitos reservados.</span>
+        <span>Feito para se destacar.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODAL / LIGHTBOX DAS PASTAS
+       ========================================== -->
+  <div
+    id="folder-modal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6 bg-black/92"
+    role="dialog"
+    aria-modal="true"
+    onclick="if(event.target === this) closeFolderModal()"
+  >
+    <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0D1321] text-white border border-white/15 shadow-2xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 mb-6 pb-5 border-b border-white/10">
+        <div>
+          <p id="modal-tag" class="text-[11px] font-bold tracking-[0.16em] uppercase text-[#FF5C1A] mb-1"></p>
+          <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-white"></h3>
+          <p id="modal-desc" class="text-sm text-slate-400 mt-1"></p>
+        </div>
+        <button
+          type="button"
+          onclick="closeFolderModal()"
+          aria-label="Fechar janela"
+          class="w-10 h-10 rounded-full bg-white/10 hover:bg-[#FF5C1A] text-white flex items-center justify-center text-lg transition-colors shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="modal-pieces" class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
+        <!-- Injetado via JS -->
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-white/10">
+        <button
+          type="button"
+          onclick="closeFolderModal()"
+          class="text-sm font-medium text-slate-400 hover:text-white transition-colors"
+        >
+          ← Voltar para os arquivos
+        </button>
+        <a
+          id="modal-cta"
+          href="https://wa.me/5534984175841"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF5C1A] hover:bg-[#ff7238] text-white text-sm font-semibold shadow-md transition-all"
+        >
+          Solicitar orçamento no WhatsApp ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       LIGHTBOX (VISUALIZAR FOTO INTEIRA)
+       ========================================== -->
+  <div
+    id="photo-lightbox"
+    class="fixed inset-0 z-[120] hidden items-center justify-center p-4 sm:p-8 bg-black/95"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visualizar imagem inteira"
+    onclick="event.stopPropagation(); if(event.target === this) closePhotoLightbox()"
+  >
+    <button
+      type="button"
+      onclick="closePhotoLightbox()"
+      aria-label="Fechar foto"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-[#FF5C1A] text-white flex items-center justify-center text-xl transition-colors cursor-pointer"
+    >
+      ✕
+    </button>
+
+    <button
+      id="lightbox-prev"
+      type="button"
+      onclick="stepPhotoLightbox(-1)"
+      aria-label="Foto anterior"
+      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-[#FF5C1A] text-white flex items-center justify-center text-2xl transition-colors cursor-pointer"
+    >
+      ‹
+    </button>
+
+    <figure class="relative max-w-6xl w-full max-h-[88vh] flex flex-col items-center justify-center gap-3">
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-2xl shadow-2xl border border-white/10"
+      />
+      <figcaption id="lightbox-caption" class="text-xs sm:text-sm font-medium tracking-wider uppercase text-slate-300"></figcaption>
+    </figure>
+
+    <button
+      id="lightbox-next"
+      type="button"
+      onclick="stepPhotoLightbox(1)"
+      aria-label="Próxima foto"
+      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-[#FF5C1A] text-white flex items-center justify-center text-2xl transition-colors cursor-pointer"
+    >
+      ›
+    </button>
+  </div>
+
+
+
+  <!-- ==========================================
+       JAVASCRIPT INTERATIVO
+       ========================================== -->
+  <script>
+    // Fallback da logo: logo.png -> assets/logo.png -> texto "Nicolino" em laranja
+    function handleLogoFallback(img) {
+      if (!img.dataset.triedAlt && img.dataset.altSrc) {
+        img.dataset.triedAlt = 'true';
+        img.src = img.dataset.altSrc;
+        return;
+      }
+      img.style.display = 'none';
+      const fallbackEl = document.getElementById(img.dataset.fallbackId);
+      if (fallbackEl) fallbackEl.classList.remove('hidden');
+    }
+
+    // Partículas/estrelas no Hero
+    (function createStarfield() {
+      const container = document.getElementById('starfield');
+      if (!container) return;
+      for (let i = 0; i < 60; i++) {
+        const star = document.createElement('span');
+        star.className = 'star';
+        const size = Math.random() * 2.2 + 1;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.setProperty('--duration', `${Math.random() * 4 + 2.5}s`);
+        star.style.setProperty('--delay', `${Math.random() * 4}s`);
+        container.appendChild(star);
+      }
+    })();
+
+    // Parallax + Spotlight no Hero
+    const heroSection = document.getElementById('hero');
+    const heroBg = document.getElementById('hero-parallax-bg');
+    const heroContent = document.getElementById('hero-content');
+    const heroGlow = document.getElementById('hero-glow');
+
+    if (heroSection) {
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const normX = (x / rect.width - 0.5) * 2;
+        const normY = (y / rect.height - 0.5) * 2;
+
+        heroBg.style.transform = `translate3d(${normX * -14}px, ${normY * -10}px, 0)`;
+        heroContent.style.transform = `translate3d(${normX * 6}px, ${normY * 4}px, 0)`;
+        heroGlow.style.opacity = '1';
+        heroGlow.style.left = `${x}px`;
+        heroGlow.style.top = `${y}px`;
+      });
+
+      heroSection.addEventListener('mouseleave', () => {
+        heroBg.style.transform = 'translate3d(0, 0, 0)';
+        heroContent.style.transform = 'translate3d(0, 0, 0)';
+        heroGlow.style.opacity = '0';
+      });
+    }
+
+    // Spotlight na seção "Trabalhos recentes"
+    const recentesSection = document.getElementById('recentes');
+    const recentesGlow = document.getElementById('recentes-glow');
+    if (recentesSection && recentesGlow) {
+      recentesSection.addEventListener('mousemove', (e) => {
+        const rect = recentesSection.getBoundingClientRect();
+        recentesGlow.style.opacity = '1';
+        recentesGlow.style.left = `${e.clientX - rect.left}px`;
+        recentesGlow.style.top = `${e.clientY - rect.top}px`;
+      });
+      recentesSection.addEventListener('mouseleave', () => {
+        recentesGlow.style.opacity = '0';
+      });
+    }
+
+    // Dados das pastas para o Modal/Lightbox
+    const foldersData = {
+      marca: {
+        tag: "PASTA • 01",
+        title: "Criação de Marca",
+        desc: "Construção de identidades visuais memoráveis com clareza estratégica e personalidade única.",
+        whatsappMsg: "Olá Nicolino! Vi a pasta Criação de Marca e quero um orçamento.",
+        pieces: [
+          { num: "01", badge: "Marca", title: "", detail: "", img: "marcas01.jpeg" },
+          { num: "02", badge: "Marca", title: "", detail: "", img: "marcas02.jpeg" },
+          { num: "03", badge: "Marca", title: "", detail: "", img: "marcas03.jpeg" },
+          { num: "04", badge: "Marca", title: "", detail: "", img: "marcas04.jpeg" },
+          { num: "05", badge: "Marca", title: "", detail: "", img: "marcas05.jpeg" },
+          { num: "06", badge: "Marca", title: "", detail: "", img: "marcas06.jpeg" },
+          { num: "07", badge: "Marca", title: "", detail: "", img: "marcas07.jpeg" }
+        ]
+      },
+      social: {
+        tag: "PASTA • 02",
+        title: "Social Media",
+        desc: "Conteúdo visual estratégico para gerar atenção, autoridade e conversão nas redes sociais.",
+        whatsappMsg: "Olá Nicolino! Vi a pasta Social Media e quero um orçamento.",
+        pieces: [
+          { num: "01", badge: "Social Media", title: "", detail: "", img: "social-img01.png" },
+          { num: "02", badge: "Social Media", title: "", detail: "", img: "social-img02.png" },
+          { num: "03", badge: "Social Media", title: "", detail: "", img: "social-img03.png" },
+          { num: "04", badge: "Social Media", title: "", detail: "", img: "social-img04.png" },
+          { num: "05", badge: "Social Media", title: "", detail: "", img: "social-img05.png" },
+          { num: "06", badge: "Social Media", title: "", detail: "", img: "social-img06.png" },
+          { num: "07", badge: "Social Media", title: "", detail: "", img: "social-img07.png" },
+          { num: "08", badge: "Social Media", title: "", detail: "", img: "social-img08.png" },
+          { num: "09", badge: "Social Media", title: "", detail: "", img: "social-img09.png" },
+          { num: "10", badge: "Social Media", title: "", detail: "", img: "social-img10.png" }
+        ]
+      },
+      projetos: {
+        tag: "PASTA • 03",
+        title: "Projetos",
+        desc: "Artes personalizadas e comunicação visual sob medida para empresas e marcas.",
+        whatsappMsg: "Olá Nicolino! Vi a pasta Projetos e quero um orçamento.",
+        pieces: [
+          {
+            num: "01",
+            badge: "Panfleto",
+            title: "",
+            detail: "",
+            img: "projeto-img01.png"
+          },
+          {
+            num: "02",
+            badge: "Panfleto",
+            title: "",
+            detail: "",
+            img: "projeto-img02.png"
+          },
+          {
+            num: "03",
+            badge: "Panfleto",
+            title: "",
+            detail: "",
+            img: "projeto-img03.png"
+          },
+          {
+            num: "04",
+            badge: "Projeto Fachada",
+            title: "",
+            detail: "",
+            img: "projeto-img04.png"
+          },
+          {
+            num: "05",
+            badge: "Projeto Fachada",
+            title: "",
+            detail: "",
+            img: "projeto-img05.png"
+          },
+          {
+            num: "06",
+            badge: "Projeto Fachada",
+            title: "",
+            detail: "",
+            img: "projeto-img06.png"
+          },
+          {
+            num: "07",
+            badge: "Troféus",
+            title: "",
+            detail: "",
+            img: "projeto-img07.png"
+          },
+          {
+            num: "08",
+            badge: "Troféus",
+            title: "",
+            detail: "",
+            img: "projeto-img08.png"
+          },
+          {
+            num: "09",
+            badge: "Troféus",
+            title: "",
+            detail: "",
+            img: "projeto-img09.png"
+          },
+          {
+            num: "10",
+            badge: "Outdoor",
+            title: "",
+            detail: "",
+            img: "projeto-img10.png"
+          },
+          {
+            num: "11",
+            badge: "Outdoor",
+            title: "",
+            detail: "",
+            img: "projeto-img11.png"
+          },
+          {
+            num: "12",
+            badge: "Outdoor",
+            title: "",
+            detail: "",
+            img: "projeto-img12.png"
+          }
+        ]
+      }
+    };
+
+    const modal = document.getElementById('folder-modal');
+    function openFolderModal(key) {
+      const data = foldersData[key];
+      if (!data) return;
+      document.getElementById('modal-tag').textContent = data.tag;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-desc').textContent = data.desc;
+      document.getElementById('modal-cta').href = `https://wa.me/5534984175841?text=${encodeURIComponent(data.whatsappMsg)}`;
+
+      window.__currentFolderPieces = data.pieces;
+      document.getElementById('modal-pieces').innerHTML = data.pieces.map((p, idx) => `
+        <button
+          type="button"
+          onclick="openPhotoLightbox(${idx})"
+          class="group text-left rounded-2xl overflow-hidden border border-white/10 hover:border-[#FF5C1A]/70 bg-[#080B12] flex flex-col cursor-pointer transition-colors"
+        >
+          <div class="h-48 sm:h-52 w-full relative overflow-hidden">
+            <img src="${p.img}" alt="${p.title || p.badge || 'Projeto ' + p.num}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-sm text-[10px] font-medium tracking-wider uppercase text-white/75">
+              ${p.badge ? `<span>${p.badge}</span><span class="text-white/35">•</span>` : ''}
+              <span class="font-bold text-[#FF5C1A]">${p.num}</span>
+            </span>
+            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/70 text-[10px] font-semibold uppercase tracking-wider text-white opacity-90 group-hover:bg-[#FF5C1A] transition-colors">
+              Ver inteira ↗
+            </span>
+          </div>
+          ${(p.title || p.detail) ? `
+          <div class="p-4">
+            ${p.title ? `<h4 class="font-display font-bold text-lg text-white">${p.title}</h4>` : ''}
+            ${p.detail ? `<p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">${p.detail}</p>` : ''}
+          </div>` : ''}
+        </button>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFolderModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    const photoLightbox = document.getElementById('photo-lightbox');
+    let lightboxIndex = 0;
+
+    function getLightboxEl() {
+      return photoLightbox || document.getElementById('photo-lightbox');
+    }
+
+    function renderPhotoLightbox() {
+      const list = window.__currentFolderPieces || [];
+      const item = list[lightboxIndex];
+      if (!item) return;
+      const imgEl = document.getElementById('lightbox-img');
+      const capEl = document.getElementById('lightbox-caption');
+      imgEl.src = item.img;
+      imgEl.alt = item.title || item.badge || `Projeto ${item.num}`;
+      const label = [item.badge, item.num, item.title].filter(Boolean).join(' • ');
+      capEl.textContent = label ? `${label} (${lightboxIndex + 1}/${list.length})` : `${lightboxIndex + 1}/${list.length}`;
+    }
+
+    function openPhotoLightbox(idx) {
+      const list = window.__currentFolderPieces || [];
+      const lb = getLightboxEl();
+      if (!list.length || !lb) return;
+      lightboxIndex = ((idx % list.length) + list.length) % list.length;
+      renderPhotoLightbox();
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function stepPhotoLightbox(delta) {
+      openPhotoLightbox(lightboxIndex + delta);
+    }
+
+    function closePhotoLightbox() {
+      const lb = getLightboxEl();
+      if (!lb) return;
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      if (modal && !modal.classList.contains('hidden')) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const lightboxOpen = photoLightbox && !photoLightbox.classList.contains('hidden');
+      if (lightboxOpen) {
+        if (e.key === 'Escape') closePhotoLightbox();
+        if (e.key === 'ArrowRight') stepPhotoLightbox(1);
+        if (e.key === 'ArrowLeft') stepPhotoLightbox(-1);
+        return;
+      }
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeFolderModal();
+    });
+
+    // Carrossel infinito "Trabalhos recentes"
+    const marqueeCards = [
+      { num: "01", tag: "BRANDING", title: "Identidade Visual", img: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=500&q=80" },
+      { num: "02", tag: "SOCIAL MEDIA", title: "Campanha Digital", img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=500&q=80" },
+      { num: "03", tag: "MOCKUP", title: "Embalagem 3D", img: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=500&q=80" },
+      { num: "04", tag: "LANDING PAGE", title: "Design UI Moderno", img: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=500&q=80" },
+      { num: "05", tag: "CRIATIVO", title: "Anúncio Estratégico", img: "https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=500&q=80" },
+      { num: "06", tag: "DIREÇÃO", title: "Conceito Editorial", img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=500&q=80" },
+      { num: "07", tag: "LOGOTIPO", title: "Sistema de Marca", img: "https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=500&q=80" },
+      { num: "08", tag: "ESTRATÉGIA", title: "Lançamento Visual", img: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=500&q=80" }
+    ];
+
+    const track = document.getElementById('marquee-track');
+    if (track) {
+      const renderCard = (c) => `
+        <div class="marquee-item w-[240px] sm:w-[270px] h-[340px] sm:h-[370px] rounded-2xl overflow-hidden shrink-0 border border-white/10 shadow-xl relative group bg-[#0D1321]">
+          <img src="${c.img}" alt="${c.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#080B12] via-[#080B12]/30 to-transparent"></div>
+          <div class="absolute top-4 left-4">
+            <span class="text-[10px] font-bold tracking-[0.14em] uppercase text-white px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm border border-white/15">
+              ${c.tag}
+            </span>
+          </div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
+            <p class="font-display font-bold text-lg text-white leading-tight">${c.title}</p>
+            <span class="font-display font-extrabold text-sm text-[#FF5C1A]">${c.num}</span>
+          </div>
+        </div>
+      `;
+      track.innerHTML = [...marqueeCards, ...marqueeCards].map(renderCard).join('');
+    }
+
+    // Botão Pausar / Retomar movimento
+    const toggleBtn = document.getElementById('marquee-toggle');
+    const toggleIcon = document.getElementById('marquee-toggle-icon');
+    const toggleText = document.getElementById('marquee-toggle-text');
+    if (toggleBtn && track) {
+      toggleBtn.addEventListener('click', () => {
+        const paused = track.classList.toggle('is-paused');
+        toggleIcon.textContent = paused ? '▶' : '❚❚';
+        toggleText.textContent = paused ? 'Retomar movimento' : 'Pausar movimento';
+      });
+    }
+
+    // Animação suave ao rolar a página
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
